@@ -1,0 +1,17 @@
+{
+  "assets": [
+    {"id":"internet","name":"Internet","criticality":1,"exposure":10,"weakness":1},
+    {"id":"vpn","name":"Remote Access Gateway","criticality":6,"exposure":7,"weakness":3},
+    {"id":"helpdesk","name":"Helpdesk Workstation","criticality":5,"exposure":4,"weakness":4},
+    {"id":"admin-jump","name":"Admin Jump Host","criticality":9,"exposure":2,"weakness":3},
+    {"id":"finance-db","name":"Finance Database","criticality":10,"exposure":1,"weakness":2},
+    {"id":"wiki","name":"Internal Wiki","criticality":3,"exposure":3,"weakness":1}
+  ],
+  "edges": [
+    {"from":"internet","to":"vpn","trust":3,"control":"Require phishing-resistant MFA on remote access"},
+    {"from":"vpn","to":"helpdesk","trust":5,"control":"Restrict VPN network reachability by role"},
+    {"from":"helpdesk","to":"admin-jump","trust":9,"control":"Remove broad helpdesk-to-admin trust"},
+    {"from":"admin-jump","to":"finance-db","trust":7,"control":"Use just-in-time database administration"},
+    {"from":"vpn","to":"wiki","trust":4,"control":"Keep internal wiki read-only for remote users"}
+  ]
+}
