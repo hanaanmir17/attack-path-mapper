@@ -98,7 +98,7 @@ function main() {
     highestRiskPath: paths[0] ?? null,
     paths,
     recommendation: paths[0]
-      ? `Review trust between ${paths[0].nodes.slice(0, -1).join(' -> ')} and tighten the listed controls.`
+      ? `Review trust between ${paths[0].nodes.join(' -> ')} and tighten the listed controls.`
       : 'No modeled path reaches the protected target.',
   };
 
